@@ -57,7 +57,12 @@ Do not run the demo seed on a production database.
     git branch -M main && git remote add origin <your-repo-url> && git push -u origin main
 
 ## Screenshots
-Pending: login, admin overview, doctors, booking, appointments, records.
+![Login](screenshots/login.png)
+![Admin overview](screenshots/admin.png)
+![Doctors](screenshots/doctors.png)
+![Booking](screenshots/booking.png)
+![Appointments](screenshots/appointments.png)
+![Records](screenshots/records.png)
 
 ## Known limitations
 - One 30-minute slot format, India time; no holidays or breaks.
@@ -75,4 +80,5 @@ Pending: login, admin overview, doctors, booking, appointments, records.
 | Consultations, admin statistics | Done, API tested |
 | Seed data, Postman collection | Done; collection not yet run |
 | Responsive UI | Built; not visually verified |
-| Screenshots, GitHub push, deployment | Pending |
+| Screenshots, GitHub push | Done |
+| Deployment | Pending |
