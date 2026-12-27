@@ -1,0 +1,481 @@
+{
+  "info": {
+    "name": "MediCare API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "Login admin",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@medicare.test\",\n  \"password\": \"Demo@12345\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const d = pm.response.json().data; if (d) pm.collectionVariables.set('adminToken', d.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login doctor1",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"doctor1@medicare.test\",\n  \"password\": \"Demo@12345\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const d = pm.response.json().data; if (d) pm.collectionVariables.set('doctorToken', d.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login patient1",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"patient1@medicare.test\",\n  \"password\": \"Demo@12345\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const d = pm.response.json().data; if (d) pm.collectionVariables.set('patientToken', d.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Register patient",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/register",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"New Patient\",\n  \"email\": \"new@medicare.test\",\n  \"password\": \"Demo@12345\",\n  \"phone\": \"9000000099\",\n  \"dob\": \"2001-05-10\",\n  \"gender\": \"female\"\n}"
+        }
+      }
+    },
+    {
+      "name": "List doctors (saves Dr. Demo 1)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/doctors",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{patientToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const d = pm.response.json().data; if (d) pm.collectionVariables.set('doctorId', d.find(x => x.userId.email === 'doctor1@medicare.test')._id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Add doctor",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/doctors",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Dr. New\",\n  \"email\": \"drnew@medicare.test\",\n  \"password\": \"Demo@12345\",\n  \"specialization\": \"ENT\",\n  \"department\": \"ENT\",\n  \"fee\": 500\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const d = pm.response.json().data; if (d) pm.collectionVariables.set('newDoctorId', d._id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Edit doctor",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/doctors/{{newDoctorId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fee\": 550\n}"
+        }
+      }
+    },
+    {
+      "name": "Deactivate doctor",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/doctors/{{newDoctorId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"active\": false\n}"
+        }
+      }
+    },
+    {
+      "name": "List patients",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/patients",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "My profile",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/patients/me",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{patientToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Update profile",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/patients/me",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{patientToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"phone\": \"9111111111\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Book appointment",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/appointments",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{patientToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"doctorId\": \"{{doctorId}}\",\n  \"appointmentDate\": \"2027-01-12\",\n  \"appointmentTime\": \"11:30\",\n  \"reason\": \"General Consultation\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const d = pm.response.json().data; if (d) pm.collectionVariables.set('appointmentId', d._id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Book same slot again (409)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/appointments",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{patientToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"doctorId\": \"{{doctorId}}\",\n  \"appointmentDate\": \"2027-01-12\",\n  \"appointmentTime\": \"11:30\",\n  \"reason\": \"General Consultation\"\n}"
+        }
+      }
+    },
+    {
+      "name": "List appointments",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/appointments?status=pending&page=1",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Approve",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/appointments/{{appointmentId}}/status",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{doctorToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"approved\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Add consultation",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/consultations",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{doctorToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"appointmentId\": \"{{appointmentId}}\",\n  \"notes\": \"Demo\",\n  \"diagnosis\": \"Demo\",\n  \"prescription\": \"Demo only\"\n}"
+        }
+      }
+    },
+    {
+      "name": "My records",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/consultations",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{patientToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Book another",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/appointments",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{patientToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"doctorId\": \"{{doctorId}}\",\n  \"appointmentDate\": \"2027-01-12\",\n  \"appointmentTime\": \"12:00\",\n  \"reason\": \"General Consultation\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const d = pm.response.json().data; if (d) pm.collectionVariables.set('appointmentId', d._id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cancel",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/appointments/{{appointmentId}}/status",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{patientToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"cancelled\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Admin stats",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/admin/stats",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Stats as patient (403)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/admin/stats",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{patientToken}}"
+          }
+        ]
+      }
+    }
+  ]
+}
